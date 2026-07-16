@@ -1,0 +1,790 @@
+/* Custom variables defining colors & light/dark transitions */
+:root {
+  --bg-color: #f5f7fb;
+  --text-color: #1a1f2c;
+  --text-muted: #5f6e80;
+  --accent-color: #0066cc;
+  --accent-hover: #0052a3;
+  --panel-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --shadow-color: rgba(31, 38, 135, 0.08);
+  --nav-height: 64px;
+  --bottom-height: 48px;
+  --sidebar-width: 320px;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --transition-speed: 0.3s;
+}
+
+[data-theme="dark"] {
+  --bg-color: #0f111a;
+  --text-color: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent-color: #3b82f6;
+  --accent-hover: #60a5fa;
+  --panel-bg: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --card-bg: rgba(30, 41, 59, 0.9);
+  --shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+/* Glassmorphism Styles */
+.glass-effect {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Top Navbar layout */
+.top-navbar {
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 100;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 10px var(--shadow-color);
+}
+
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--accent-color);
+}
+
+.controls-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Buttons and Controls styling */
+.btn-icon {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-icon:hover {
+  background-color: var(--glass-border);
+  color: var(--accent-color);
+}
+
+.btn-text {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.btn-text:hover {
+  background-color: var(--glass-border);
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.choose-file-btn{
+    margin-top:20px;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:#0066cc;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.choose-file-btn:hover{
+    background:#0052a3;
+}
+
+@media (max-width:768px){
+    .choose-file-btn{
+        width:100%;
+        max-width:280px;
+        font-size:17px;
+        padding:16px;
+    }
+}
+
+.separator {
+  width: 1px;
+  height: 24px;
+  background-color: var(--glass-border);
+  margin: 0 0.5rem;
+}
+
+.page-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.page-indicator input {
+  width: 50px;
+  border: 1px solid var(--glass-border);
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 0.9rem;
+  -moz-appearance: textfield;
+}
+
+.page-indicator input::-webkit-outer-spin-button,
+.page-indicator input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.dropdown-select {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--glass-border);
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+/* App Main Container Setup */
+.main-container {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - var(--nav-height) - var(--bottom-height));
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100%;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-right: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 90;
+  position: absolute;
+  left: 0;
+  transform: translateX(0);
+}
+
+.sidebar.collapsed {
+  transform: translateX(-100%);
+}
+
+.sidebar-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--glass-border);
+  background-color: rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+
+.tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.75rem 0.5rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: color 0.2s, border-bottom-color 0.2s;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+.sidebar-content-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.tab-panel h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.sidebar-list {
+  list-style-type: none;
+}
+
+.sidebar-list li {
+  padding: 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  transition: background-color 0.2s;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sidebar-list li:hover {
+  background-color: var(--glass-border);
+}
+
+.empty-state {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 2rem 1rem !important;
+  cursor: default !important;
+}
+
+.empty-state:hover {
+  background-color: transparent !important;
+}
+
+/* Notes layout and elements inside sidebar */
+.note-editor {
+  margin-bottom: 1rem;
+}
+
+.note-editor textarea {
+  width: 100%;
+  height: 80px;
+  border: 1px solid var(--glass-border);
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 0.5rem;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 0.5rem;
+}
+
+.note-delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #ff4d4f;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.note-delete-btn:hover {
+  background-color: rgba(255, 77, 79, 0.1);
+}
+
+/* Search within sidebar styling */
+.search-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.search-bar input {
+  flex: 1;
+  border: 1px solid var(--glass-border);
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 0.5rem;
+  border-radius: 8px;
+  outline: none;
+  font-family: inherit;
+}
+
+.search-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+}
+
+.thumbnails-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.thumbnail-card {
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--card-bg);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  padding: 0.25rem;
+}
+
+.thumbnail-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.thumbnail-card canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.thumbnail-card .page-num {
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 0.25rem 0;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Viewport and Canvas Container Setup */
+.viewport {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  transition: margin-left var(--transition-speed) ease;
+  overflow: hidden;
+}
+
+/* If sidebar is open on desktop, shift viewport right */
+.sidebar:not(.collapsed) + .viewport {
+  margin-left: var(--sidebar-width);
+}
+
+/* Drag and drop panel overlay styles */
+.dropzone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-color);
+  z-index: 10;
+  padding: 2rem;
+  transition: background-color 0.2s;
+}
+
+.dropzone.dragover {
+  background-color: rgba(0, 102, 204, 0.05);
+  border: 3px dashed var(--accent-color);
+}
+
+.dropzone-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.drop-icon {
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+}
+
+.dropzone-content h2 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.dropzone-content p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Scroll and presentation structures */
+.document-scroller {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.canvas-container {
+  position: relative;
+  box-shadow: 0 10px 30px var(--shadow-color);
+  background-color: white;
+  border-radius: 4px;
+  transition: transform 0.1s ease;
+  transform-origin: top center;
+}
+
+#pdf-render-canvas {
+  display: block;
+}
+
+/* Text layer for selection and highlights */
+.text-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 0.2;
+  line-height: 1.0;
+}
+
+/* Highlight items matching searched items */
+.highlight {
+  background-color: yellow;
+  border-radius: 2px;
+}
+
+.highlight.current {
+  background-color: orange;
+}
+
+/* Continuous view configuration overrides */
+.continuous-view {
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.continuous-view .canvas-container {
+  margin-bottom: 2rem;
+}
+
+/* Bottom Bar and Progress Indicators styling */
+.bottom-bar {
+  height: var(--bottom-height);
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 95;
+  box-shadow: 0 -4px 10px var(--shadow-color);
+}
+
+.progress-container {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(128, 128, 128, 0.2);
+  cursor: pointer;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--accent-color);
+  transition: width 0.2s ease;
+}
+
+.reading-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+/* Hidden Utility Class */
+.hidden {
+  display: none !important;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media screen and (max-width:768px){
+
+    :root{
+        --nav-height:56px;
+        --bottom-height:44px;
+        --sidebar-width:100%;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .top-navbar{
+        height:var(--nav-height);
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding:0 .75rem;
+        gap:.5rem;
+        overflow-x:auto;
+        overflow-y:hidden;
+        white-space:nowrap;
+    }
+
+    .top-navbar::-webkit-scrollbar{
+        display:none;
+    }
+
+    .brand-logo{
+        font-size:1rem;
+    }
+
+    .nav-left,
+    .nav-right{
+        display:flex;
+        align-items:center;
+        gap:.35rem;
+        flex-shrink:0;
+    }
+
+    .controls-group{
+        display:flex;
+        align-items:center;
+        gap:.3rem;
+    }
+
+    .btn-icon{
+        width:34px;
+        height:34px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+
+    /* Keep Open PDF button visible */
+    .btn-primary{
+        display:flex !important;
+        align-items:center;
+        justify-content:center;
+        padding:.45rem .75rem;
+        font-size:.8rem;
+        border-radius:8px;
+        white-space:nowrap;
+        flex-shrink:0;
+    }
+
+    /* Hide only the text */
+    .btn-primary span{
+        display:none;
+    }
+
+    /* Hide desktop-only controls */
+    .nav-center,
+    .separator,
+    .page-indicator,
+    .dropdown-select,
+    .btn-text,
+    .nav-right select{
+        display:none !important;
+    }
+
+    /* ================= MAIN ================= */
+
+    .main-container{
+        height:calc(100vh - var(--nav-height) - var(--bottom-height));
+    }
+
+    .viewport{
+        margin-left:0 !important;
+        width:100%;
+    }
+
+    /* ================= SIDEBAR ================= */
+
+    .sidebar{
+        position:fixed;
+        top:var(--nav-height);
+        left:0;
+        width:100%;
+        height:calc(100vh - var(--nav-height));
+        transform:translateX(-100%);
+        z-index:999;
+    }
+
+    .sidebar:not(.collapsed){
+        transform:translateX(0);
+    }
+
+    .sidebar:not(.collapsed)+.viewport{
+        margin-left:0;
+    }
+
+    .sidebar-tabs{
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+
+    .tab-btn{
+        flex:0 0 auto;
+        padding:.8rem 1rem;
+        font-size:.75rem;
+    }
+
+    .sidebar-content-area{
+        padding:.75rem;
+    }
+
+    /* ================= PDF VIEWER ================= */
+
+    .document-scroller{
+        padding:.5rem;
+        justify-content:flex-start;
+    }
+
+    .canvas-container{
+        width:100%;
+        max-width:100%;
+        border-radius:0;
+        box-shadow:none;
+    }
+
+    #pdf-render-canvas{
+        width:100% !important;
+        height:auto !important;
+        display:block;
+    }
+
+    .text-layer{
+        width:100% !important;
+        height:100% !important;
+    }
+
+    /* ================= THUMBNAILS ================= */
+
+    .thumbnails-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:.5rem;
+    }
+
+    /* ================= SEARCH ================= */
+
+    .search-bar{
+        flex-direction:column;
+    }
+
+    .search-bar input{
+        width:100%;
+    }
+
+    /* ================= BOTTOM BAR ================= */
+
+    .bottom-bar{
+        height:var(--bottom-height);
+        padding:0 .75rem;
+    }
+
+    .reading-info{
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        gap:2px;
+        text-align:center;
+        font-size:.72rem;
+    }
+
+    /* ================= DROPZONE ================= */
+
+    .dropzone-content{
+        padding:1rem;
+    }
+
+    .dropzone-content h2{
+        font-size:1.2rem;
+    }
+
+    .dropzone-content p{
+        font-size:.8rem;
+    }
+
+    /* ================= NOTES ================= */
+
+    .note-editor textarea{
+        height:70px;
+    }
+
+    .thumbnail-card .page-num{
+        font-size:.65rem;
+    }
+
+}

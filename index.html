@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital E-Book Reader</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+  <header class="top-navbar">
+    <div class="nav-left">
+      <button id="toggle-sidebar-btn" aria-label="Toggle Sidebar" class="btn-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <span class="brand-logo">ReadKaDito</span>
+    </div>
+
+    <div class="nav-center controls-group">
+      <button id="prev-page-btn" aria-label="Previous Page" class="btn-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="page-indicator">
+        <input type="number" id="current-page-input" value="1" min="1" aria-label="Jump to Page">
+        <span class="divider">/</span>
+        <span id="total-pages-label">1</span>
+      </div>
+      <button id="next-page-btn" aria-label="Next Page" class="btn-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="nav-right controls-group">
+      <label for="pdf-uploader" class="btn-primary" aria-label="Upload PDF">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        <span>Open PDF</span>
+      </label>
+      <input type="file" id="pdf-uploader" accept="application/pdf" style="display: none;">
+
+      <span class="separator"></span>
+
+      <button id="zoom-out-btn" aria-label="Zoom Out" class="btn-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+      </button>
+      <button id="zoom-reset-btn" aria-label="Reset Zoom" class="btn-text">100%</button>
+      <button id="zoom-in-btn" aria-label="Zoom In" class="btn-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+      </button>
+
+      <span class="separator"></span>
+
+      <select id="reading-mode-select" class="dropdown-select" aria-label="Reading Mode">
+        <option value="single">Single Page</option>
+        <option value="continuous">Continuous Scroll</option>
+      </select>
+
+      <button id="bookmark-toggle-btn" class="btn-icon" aria-label="Bookmark Page">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+      </button>
+
+      <button id="theme-toggle-btn" class="btn-icon" aria-label="Toggle Theme">
+        <svg id="theme-icon-sun" class="hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        <svg id="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+
+      <button id="fullscreen-btn" class="btn-icon" aria-label="Toggle Fullscreen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="main-container">
+    
+    <aside id="sidebar" class="sidebar collapsed">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-target="tab-toc" aria-label="Table of Contents">TOC</button>
+        <button class="tab-btn" data-target="tab-thumbnails" aria-label="Page Thumbnails">Pages</button>
+        <button class="tab-btn" data-target="tab-bookmarks" aria-label="Bookmarks">Saved</button>
+        <button class="tab-btn" data-target="tab-notes" aria-label="Notes">Notes</button>
+        <button class="tab-btn" data-target="tab-search" aria-label="Search Book">Search</button>
+      </div>
+
+      <div class="sidebar-content-area">
+        <div id="tab-toc" class="tab-panel active">
+          <h3>Table of Contents</h3>
+          <ul id="toc-list" class="sidebar-list">
+            <li class="empty-state">No table of contents discovered.</li>
+          </ul>
+        </div>
+
+        <div id="tab-thumbnails" class="tab-panel">
+          <h3>Page Outline</h3>
+          <div id="thumbnails-container" class="thumbnails-grid">
+            </div>
+        </div>
+
+        <div id="tab-bookmarks" class="tab-panel">
+          <h3>Your Bookmarks</h3>
+          <ul id="bookmarks-list" class="sidebar-list">
+            <li class="empty-state">No bookmarked pages yet.</li>
+          </ul>
+        </div>
+
+        <div id="tab-notes" class="tab-panel">
+          <h3>Page Annotations</h3>
+          <div class="note-editor">
+            <textarea id="page-note-input" placeholder="Type an annotation or note for the current page..."></textarea>
+            <button id="save-note-btn" class="btn-primary">Save Note</button>
+          </div>
+          <ul id="notes-list" class="sidebar-list">
+            <li class="empty-state">No notes recorded on this document.</li>
+          </ul>
+        </div>
+
+        <div id="tab-search" class="tab-panel">
+          <h3>Search Book</h3>
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search for text...">
+            <button id="search-btn" class="btn-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+          </div>
+          <div class="search-navigation hidden">
+            <button id="prev-search-btn" class="btn-text">Previous</button>
+            <span id="search-results-count">0/0 matches</span>
+            <button id="next-search-btn" class="btn-text">Next</button>
+          </div>
+          <ul id="search-results-list" class="sidebar-list">
+            </ul>
+        </div>
+      </div>
+    </aside>
+
+    <main id="viewport" class="viewport">
+      <div id="dropzone" class="dropzone">
+        <div class="dropzone-content">
+          <svg class="drop-icon" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 12 15 15"></polyline></svg>
+          <h2>Drag and drop your PDF here</h2>
+          <p></p>
+          <input
+            type="file"
+            id="pdf-uploader"
+            class="file_upload_btn"
+            accept="application/pdf">
+        </div>
+      </div>
+
+      <div id="document-scroller" class="document-scroller single-page-view">
+        <div id="canvas-container" class="canvas-container">
+          <canvas id="pdf-render-canvas"></canvas>
+          <div id="text-layer" class="text-layer"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="bottom-bar">
+    <div class="progress-container">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+    <div class="reading-info">
+      <span id="document-title-label">No Document Loaded</span>
+      <span id="progress-percentage-label">0% completed</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
